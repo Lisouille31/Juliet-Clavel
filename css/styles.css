@@ -2537,3 +2537,478 @@ footer {
   .nav-name { font-size: 1rem; }
   header .btn-primary { padding: 8px; font-size: .65rem; }
 }
+
+/* Alivio, outils au cabinet et questions fréquentes. */
+.alivio-section { background: var(--lavender-page); --wave-from: var(--cream2); }
+.outils-section { background: var(--cream); --wave-from: var(--lavender-page); }
+.pourquoi-section { --wave-from: var(--cream); }
+.faq-section { background: var(--cream); --wave-from: var(--lavender-page); }
+.contact { --wave-from: var(--cream); }
+.alivio-section .section-intro, .outils-section .section-intro, .faq-section .section-intro { margin-bottom: 28px; }
+.alivio-logo { width: 104px; height: auto; margin: 18px auto 0; padding: 10px 16px; border-radius: 999px; background: var(--mauve); }
+.info-card { max-width: 820px; margin: 0 auto; padding: 30px 34px; border: 1px solid rgba(155,127,199,.18); border-radius: 18px; background: var(--surface); box-shadow: 0 16px 42px rgba(60,50,40,.07); text-align: left; }
+.info-card p { margin: 0 0 14px; color: var(--ink-s); font-size: 1rem; line-height: 1.65; }
+.info-card p:last-child { margin-bottom: 0; }
+.info-list { margin: 0 0 14px; padding: 0; list-style: none; display: grid; gap: 6px; }
+.info-list li { display: flex; align-items: flex-start; gap: 9px; color: var(--ink-s); }
+.info-list li::before { content: ''; width: 6px; height: 6px; margin-top: .62em; border-radius: 50%; background: var(--mauve); flex: 0 0 auto; }
+.tl-txt + .tl-txt { margin-top: 10px; }
+.faq-groups { max-width: 820px; margin: 0 auto; text-align: left; }
+.faq-group-title { margin: 30px 0 12px; color: var(--mauve-d); font-size: 1.25rem; line-height: 1.25; }
+.faq-group-title:first-child { margin-top: 0; }
+.faq-list { display: grid; gap: 10px; }
+.faq-item { border: 1px solid rgba(155,127,199,.2); border-radius: 14px; background: var(--surface); overflow: hidden; }
+.faq-item summary { position: relative; padding: 17px 52px 17px 20px; cursor: pointer; list-style: none; color: var(--ink); font-weight: 700; line-height: 1.4; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: '+'; position: absolute; top: 50%; right: 18px; transform: translateY(-50%); color: var(--mauve-d); font-size: 1.45rem; font-weight: 400; line-height: 1; }
+.faq-item[open] summary::after { content: '−'; }
+.faq-item summary:hover { background: rgba(155,127,199,.07); }
+.faq-item summary:focus-visible { outline: 2px solid var(--mauve); outline-offset: -3px; }
+.faq-answer { padding: 0 20px 18px; }
+.faq-answer p { margin: 0; color: var(--ink-s); line-height: 1.65; }
+/* Branches décoratives supprimées sur desktop : elles gênaient la
+   lecture des informations de contact. Aucun changement sur mobile. */
+@media (min-width: 861px) {
+  .contact-deco.deco-bottom-left,
+  .contact-deco.deco-top-right { display: none; }
+  .parcours .timeline { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 640px) {
+  .info-card { padding: 22px 18px; }
+  .info-card p { font-size: .95rem; }
+  .faq-item summary { padding: 15px 46px 15px 16px; }
+  .faq-answer { padding: 0 16px 16px; }
+}
+@media (min-width: 1100px) { .nav-links { gap: 12px; font-size: .8rem; } }
+@media (min-width: 861px) and (max-width: 1099px) { .nav-links { gap: 8px; font-size: .7rem; } .nav-name { font-size: 1.35rem; } }
+
+/* Contact en violet lavande, comme les autres sections violettes.
+   La vague du haut reprend le beige de la FAQ (même beige que les
+   sections Outils, Tarifs et Photos), celle du pied de page
+   reprend le lavande du Contact. */
+.section.contact { background: var(--lavender-page); --wave-from: var(--cream); }
+footer { --wave-from: var(--lavender-page); }
+
+/* Logo Alivio uniquement dans le titre de la section suivi ;
+   la première phrase et les autres mentions écrivent Alivio en texte.
+   Le SVG est blanc, d'où la pastille mauve comme précédemment. */
+.alivio-logo-inline {
+  display: inline-block;
+  width: 76px;
+  height: auto;
+  margin: 0 2px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--mauve);
+  vertical-align: middle;
+}
+.alivio-logo-title {
+  width: 104px;
+  padding: 7px 15px;
+}
+@media (max-width: 640px) {
+  .alivio-logo-inline { width: 66px; padding: 4px 9px; }
+  .alivio-logo-title { width: 88px; padding: 6px 12px; }
+}
+
+/* Suivi et Au cabinet : même esprit que la section Vision,
+   texte et carte d'un côté, illustration douce de l'autre,
+   en alternant le sens d'une section à l'autre. */
+.feature-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(300px, 0.85fr);
+  gap: 56px;
+  align-items: center;
+}
+.feature-layout-reverse {
+  grid-template-columns: minmax(300px, 0.85fr) minmax(0, 1.05fr);
+}
+.feature-copy .section-intro {
+  max-width: none;
+  margin: 0 0 24px;
+  text-align: left;
+}
+.feature-copy .section-intro h2 { text-align: left; }
+.feature-copy .info-card {
+  max-width: none;
+  margin: 0;
+  border-radius: 20px;
+  box-shadow: 0 16px 42px rgba(60, 50, 40, 0.08);
+}
+.feature-visual {
+  margin: 0;
+}
+.feature-visual img {
+  width: 100%;
+  max-width: 430px;
+  height: auto;
+  margin: 0 auto;
+}
+@media (max-width: 860px) {
+  .feature-layout,
+  .feature-layout-reverse {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+  .feature-copy .section-intro,
+  .feature-copy .section-intro h2 { text-align: center; }
+  .feature-visual { order: -1; }
+  .feature-visual img { max-width: 330px; }
+}
+
+/* Les deux piments des Tarifs en haut à gauche de la section,
+   entièrement dans le beige, sans dépasser sur la vague violette
+   au-dessus ni gêner le titre, le texte ou les prix.
+   Le pamplemousse reste en bas de la colonne d'introduction. */
+@media (min-width: 861px) {
+  .tarifs-deco {
+    top: 2px;
+    bottom: auto;
+    left: -34px;
+    width: 138px;
+    transform: rotate(-10deg);
+  }
+  .tarifs .illustration-small {
+    bottom: -46px;
+    left: 104px;
+    width: 230px;
+  }
+}
+@media (max-width: 860px) {
+  .tarifs-decorations {
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 4px;
+    width: 100%;
+  }
+  .tarifs-deco {
+    width: 86px;
+    max-width: 86px;
+    margin: 10px 0 0;
+    transform: rotate(-10deg);
+  }
+  .tarifs .illustration-small {
+    width: 96px;
+    max-width: 96px;
+    margin: 0;
+  }
+}
+
+/* Texte justifié dans tout le site, titres et éléments courts
+   inchangés. Césure automatique en français pour éviter les
+   grands espaces entre les mots. */
+.vision-text p,
+.vision-quote,
+.info-card p,
+.info-list li,
+.pq-card p,
+.section-intro > p,
+.tarifs-heading p,
+.tl-txt,
+.aside-box p,
+.faq-answer p,
+.contact-grid p,
+.rdv-box p {
+  text-align: justify;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+}
+
+/* Mockup téléphone Alivio, page d'accueil générique d'après capture :
+   aucun prénom, aucune photo personnelle, aucune barre d'état. */
+.alivio-phone {
+  width: min(260px, 100%);
+  margin: 0 auto;
+  padding: 8px;
+  border-radius: 36px;
+  background: #2b2521;
+  box-shadow: 0 24px 55px rgba(60, 50, 40, .22);
+}
+.alivio-screen {
+  overflow: hidden;
+  padding: 16px 11px 0;
+  border-radius: 29px;
+  background: #f7f5ef;
+  color: #202020;
+  font-family: Arial, Helvetica, sans-serif;
+  line-height: 1.25;
+}
+.alivio-welcome {
+  margin: 2px 2px 13px;
+  font-size: .9rem;
+  font-weight: 700;
+  letter-spacing: -.02em;
+}
+.alivio-goals,
+.alivio-tile {
+  background: #fff;
+  box-shadow: 0 5px 16px rgba(80, 65, 50, .05);
+}
+.alivio-goals {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 10px 11px;
+  border-radius: 20px;
+}
+.alivio-goals-ring {
+  display: grid;
+  flex: 0 0 46px;
+  width: 46px;
+  height: 46px;
+  place-items: center;
+  border: 2px solid #eee9e2;
+  border-radius: 50%;
+  color: #f07167;
+  font-size: .82rem;
+  font-weight: 700;
+}
+.alivio-goals-text { display: grid; gap: 3px; }
+.alivio-goals-text strong { font-size: .82rem; }
+.alivio-goals-text small,
+.alivio-tile small { color: #a49d94; font-size: .67rem; }
+.alivio-chevron { margin-left: auto; color: #aaa39a; font-size: 1.5rem; font-weight: 300; }
+.alivio-practitioner {
+  margin-top: 10px;
+  padding: 13px 11px 11px;
+  border-radius: 20px;
+  background: linear-gradient(100deg, #f5a65b 0%, #ef7d91 48%, #d83bd0 100%);
+  color: #fff;
+}
+.alivio-practitioner-head { display: flex; align-items: center; gap: 10px; }
+.alivio-practitioner-head > span:last-child { display: grid; gap: 2px; }
+.alivio-practitioner-head strong { font-size: .86rem; }
+.alivio-practitioner-head small { font-size: .71rem; opacity: .92; }
+.alivio-avatar {
+  display: grid;
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border: 2px solid rgba(255,255,255,.75);
+  border-radius: 50%;
+  background: rgba(255,255,255,.24);
+  font-size: .9rem;
+  font-weight: 700;
+}
+.alivio-follow-link {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 11px;
+  padding: 9px 10px;
+  border: 1px solid rgba(255,255,255,.55);
+  border-radius: 15px;
+  background: rgba(255,255,255,.16);
+  font-size: .66rem;
+  font-weight: 600;
+}
+.alivio-follow-link span:last-child { font-size: 1.25rem; font-weight: 300; }
+.alivio-notebook-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 15px 2px 9px;
+}
+.alivio-notebook-head > strong { font-size: .94rem; letter-spacing: -.02em; }
+.alivio-notifications {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 8px;
+  border: 1px solid #e7e1d8;
+  border-radius: 999px;
+  background: rgba(255,255,255,.55);
+  font-size: .62rem;
+}
+.alivio-notifications svg { width: 15px; height: 15px; }
+.alivio-screen svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.alivio-tiles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 7px;
+}
+.alivio-tile {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  min-height: 54px;
+  padding: 8px 9px;
+  border-radius: 16px;
+}
+.alivio-tile > span { display: grid; gap: 1px; }
+.alivio-tile strong { font-size: .74rem; }
+.alivio-tile svg { flex: 0 0 22px; width: 22px; height: 22px; }
+.alivio-tile .icon-meal { color: #ef7d78; }
+.alivio-tile .icon-note { color: #35c7b3; }
+.alivio-tile .icon-emotion { color: #f0aa4e; }
+.alivio-tile .icon-symptom { color: #7b61d8; }
+.alivio-tile .icon-sport { color: #ef6aa5; }
+.alivio-tile .icon-weight { color: #4db8e8; }
+.alivio-bottom-nav {
+  display: grid;
+  grid-template-columns: 1fr 1fr 48px 1fr 1fr;
+  align-items: end;
+  gap: 2px;
+  margin: 14px -11px 0;
+  padding: 9px 10px 11px;
+  background: #fff;
+  color: #aaa39a;
+  font-size: .6rem;
+  text-align: center;
+}
+.alivio-bottom-nav > span { display: grid; justify-items: center; gap: 3px; }
+.alivio-bottom-nav svg { width: 19px; height: 19px; }
+.alivio-bottom-nav .is-active { color: #202020; font-weight: 700; }
+.alivio-bottom-nav .alivio-plus {
+  display: grid;
+  width: 44px;
+  height: 44px;
+  margin: -24px auto 0;
+  place-items: center;
+  border: 5px solid #f7f5ef;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #f5a65b, #d83bd0);
+  color: #fff;
+  font-size: 1.4rem;
+  font-weight: 300;
+  line-height: 1;
+}
+@media (max-width: 420px) {
+  .alivio-phone { padding: 8px; border-radius: 36px; }
+  .alivio-screen { padding: 16px 11px 0; border-radius: 29px; }
+  .alivio-bottom-nav { margin-inline: -11px; padding-inline: 8px; }
+  .alivio-tile { padding-inline: 9px; }
+  .alivio-tile strong { font-size: .74rem; }
+}
+
+/* Adaptation téléphone : mockup Alivio et sections récentes.
+   Desktop inchangé, règles limitées aux écrans de 860 px et moins. */
+@media (max-width: 860px) {
+  html, body { overflow-x: clip; }
+  .feature-layout, .feature-layout-reverse { gap: 26px; }
+  .feature-visual { order: 0; width: 100%; }
+  .feature-visual img { max-width: min(320px, 100%); }
+  .alivio-phone { width: min(220px, 100%); }
+  .info-card p, .faq-answer p, .vision-text p, .tarifs-heading p {
+    text-justify: inter-word;
+  }
+}
+@media (max-width: 480px) {
+  .feature-copy .section-intro h2 { font-size: 1.65rem; line-height: 1.22; }
+  .alivio-goals { gap: 9px; padding: 10px 11px; }
+  .alivio-goals-ring { flex-basis: 46px; width: 46px; height: 46px; font-size: .82rem; }
+  .alivio-goals-text strong { font-size: .82rem; }
+  .alivio-practitioner { padding: 13px 11px 11px; }
+  .alivio-avatar { flex-basis: 38px; width: 38px; height: 38px; }
+  .alivio-follow-link { padding: 9px 10px; font-size: .66rem; }
+  .alivio-notebook-head > strong { font-size: .94rem; }
+  .alivio-notifications { padding: 5px 8px; font-size: .64rem; }
+  .alivio-tiles { gap: 8px; }
+  .alivio-tile { min-height: 54px; gap: 5px; padding: 8px 9px; }
+  .alivio-tile small { font-size: .67rem; }
+  .alivio-tile strong { font-size: .74rem; }
+  .alivio-tile svg { flex-basis: 22px; width: 22px; height: 22px; }
+  .faq-item summary { font-size: .95rem; }
+  .tarifs-deco { width: 78px; max-width: 78px; }
+  .tarifs .illustration-small { width: 88px; max-width: 88px; }
+  .contact > .contact-deco.deco-top-right { width: 112px; right: 14px; }
+  .contact > .contact-deco.deco-bottom-left { width: 126px; left: -18px; }
+}
+@media (max-width: 360px) {
+  .alivio-screen { padding-inline: 10px; }
+  .alivio-bottom-nav { margin-inline: -10px; }
+  .alivio-tile strong { font-size: .76rem; }
+  .alivio-tile svg { flex-basis: 22px; width: 22px; height: 22px; }
+  .alivio-follow-link { font-size: .7rem; }
+}
+
+/* Règles mobiles reprises de l'aperçu validé : pas de défilement
+   latéral dû à la branche Vision, menu fermé hors affichage.
+   Le burger ajoute .is-open via js/main.js pour ouvrir le menu. */
+@media (max-width: 820px) {
+  .vision { overflow-x: clip; }
+  .nav-links:not(.is-open) { display: none; }
+  .nav-links.is-open { display: flex; }
+}
+
+/* Téléphone plus petit et rendu mobile soigné des sections récentes :
+   titre et texte d'abord, visuel centré ensuite, espacements réguliers. */
+@media (max-width: 860px) {
+  .alivio-section, .outils-section { padding: 58px 0 62px; }
+  .feature-layout, .feature-layout-reverse { gap: 30px; }
+  .feature-copy .section-intro { margin-bottom: 18px; }
+  .feature-copy .info-card {
+    padding: 22px 20px;
+    border-radius: 18px;
+    box-shadow: 0 12px 30px rgba(60, 50, 40, .07);
+  }
+  .feature-visual {
+    display: flex;
+    justify-content: center;
+    width: 100%;
+    margin-top: 2px;
+  }
+  .alivio-phone {
+    width: min(220px, 86vw);
+    margin-inline: auto;
+    box-shadow: 0 18px 38px rgba(60, 50, 40, .18);
+  }
+  .alivio-screen { padding-inline: 9px; }
+  .alivio-bottom-nav { margin-inline: -9px; }
+  .alivio-tile { gap: 4px; padding-inline: 7px; }
+  .alivio-tile svg { flex-basis: 18px; width: 18px; height: 18px; }
+  .outils-section .feature-visual img { max-width: min(300px, 88vw); }
+  .tarifs, .faq-section, .section.contact { padding: 58px 0 62px; }
+  .faq-item { border-radius: 16px; }
+  .faq-item summary { padding: 16px 46px 16px 18px; }
+  .faq-answer { padding: 0 18px 16px; }
+}
+@media (max-width: 480px) {
+  .alivio-section, .outils-section, .tarifs, .faq-section, .section.contact {
+    padding: 52px 0 56px;
+  }
+  .feature-copy .section-intro h2 { margin-bottom: 12px; }
+  .feature-copy .info-card { padding: 20px 18px; }
+  .info-card p { line-height: 1.65; }
+  .tarifs-decorations { margin-bottom: 6px; }
+}
+
+/* Au cabinet sur téléphone : titre, puis balance, puis texte.
+   Desktop inchangé. */
+@media (max-width: 860px) {
+  .outils-section .feature-copy { display: contents; }
+  .outils-section .section-intro { order: 1; }
+  .outils-section .feature-visual { order: 2; }
+  .outils-section .info-card { order: 3; }
+}
+
+/* Mockup Alivio sur téléphone : mise à l'échelle homogène.
+   Le mockup est dessiné à 260 px, on le réduit entier avec zoom
+   pour garder exactement ses proportions, sans écrasement vertical
+   ni horizontal. Desktop inchangé. */
+@media (max-width: 860px) {
+  .alivio-section .feature-visual {
+    align-items: flex-start;
+  }
+  .alivio-phone {
+    flex: 0 0 auto;
+    width: min(260px, 100%);
+    margin-inline: auto;
+    zoom: 0.75;
+  }
+  .alivio-screen { padding: 16px 11px 0; }
+  .alivio-bottom-nav { margin-inline: -11px; }
+  .alivio-tile { gap: 7px; padding: 8px 9px; }
+  .alivio-tile svg { flex-basis: 22px; width: 22px; height: 22px; }
+}
